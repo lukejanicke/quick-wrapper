@@ -6,6 +6,14 @@ Quickly wrap selected text with customisable tags using keyboard shortcuts.
 
 This plugin allows you to wrap selected text with custom prefix and suffix tags, such as HTML tags. Define multiple quick tags and assign keyboard shortcuts for fast editing. Add and delete quick tags as needed from the settings panel.
 
+## Install
+
+Copy the [quick-wrapper](quick-wrapper/) folder into `.obsidian/plugins/` in your vault, then enable **Quick Wrapper** in Obsidian’s community plugin settings.
+
+## Build
+
+Run `npm ci` and `npm run build` from the repository root. The build updates the installable plugin in `quick-wrapper/`.
+
 ## Usage
 
 1. **Edit quick tags**: Go to *Settings* > *Quick Tags*. Add new quick tags by specifying a *name*, *prefix*, and *suffix*.
@@ -21,4 +29,4 @@ Note: After deleting a quick tag from settings, its command will remain availabl
 
 ## Contributing
 
-Contributions are welcome! Submit issues or pull requests on the [GitHub repository](https://github.com/lukejanicke).
+Contributions are welcome! Submit issues or pull requests on the [GitHub repository](https://github.com/lukejanicke/quick-wrapper).

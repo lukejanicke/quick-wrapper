@@ -1,4 +1,5 @@
 import esbuild from "esbuild";
+import { copyFile, mkdir } from "node:fs/promises";
 import process from "process";
 import builtins from "builtin-modules";
 
@@ -42,8 +43,14 @@ const context = await esbuild.context({
 });
 
 if (prod) {
-	await context.rebuild();
-	process.exit(0);
+	try {
+		await context.rebuild();
+		await mkdir("quick-wrapper", { recursive: true });
+		await copyFile("main.js", "quick-wrapper/main.js");
+		await copyFile("manifest.json", "quick-wrapper/manifest.json");
+	} finally {
+		await context.dispose();
+	}
 } else {
 	await context.watch();
 }

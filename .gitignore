@@ -2,7 +2,7 @@
 node_modules
 
 # Obsidian
-main.js
+/main.js
 data.json
 
 # macOS
